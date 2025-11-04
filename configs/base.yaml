@@ -1,0 +1,68 @@
+# ============================================================
+# Image Captioning with CNN + Transformer
+# Base configuration file
+# ============================================================
+
+# ---------------------------
+# Dataset Settings
+# ---------------------------
+dataset: flickr8k
+image_dir: data/Flickr8k/Images                # Path to Flickr8k images folder
+train_captions: data/flickr8k_train.txt        # "image.jpg|caption" format
+val_captions: data/flickr8k_val.txt            # optional: for BLEU evaluation
+min_freq: 5                                    # min token frequency for vocab
+
+# ---------------------------
+# Model Architecture
+# ---------------------------
+d_model: 512                                   # embedding / feature dimension
+nhead: 8                                       # multi-head attention heads
+num_layers: 4                                  # decoder layers
+dim_ff: 2048                                   # feed-forward network size
+dropout: 0.1                                   # dropout rate
+tie_weights: true                              # share embedding & output weights
+train_backbone: false                          # whether to finetune ResNet backbone
+
+# ---------------------------
+# Training Hyperparameters
+# ---------------------------
+epochs: 15
+batch_size: 32
+lr: 2.5e-4
+weight_decay: 1.0e-4
+label_smoothing: 0.1
+grad_clip: 1.0
+seed: 42
+num_workers: 4
+device: cuda                                   # or 'cpu'
+amp: true                                      # mixed precision training (recommended)
+
+# ---------------------------
+# Validation / Decoding Params
+# ---------------------------
+beam_size: 5                                   # number of beams for beam search
+max_len: 30                                    # max caption length (tokens)
+length_alpha: 0.7                              # length normalization for beam search
+
+# ---------------------------
+# Logging & Checkpoints
+# ---------------------------
+out_dir: experiments/runs                      # folder to save model weights
+save_every: 1                                  # save every N epochs
+resume: null                                   # path to checkpoint to resume from
+print_every: 50                                # print training progress every N steps
+
+# ---------------------------
+# Notes
+# ---------------------------
+# To run training:
+#   python -m captioner.train --config configs/base.yaml
+#
+# After training, best model checkpoint is saved as:
+#   experiments/runs/best.pt
+#
+# To evaluate BLEU:
+#   python -m captioner.evaluate \
+#       --image_dir data/Flickr8k/Images \
+#       --captions_file data/flickr8k_val.txt \
+#       --checkpoint experiments/runs/best.pt

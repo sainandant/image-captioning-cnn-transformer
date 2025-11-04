@@ -1,0 +1,28 @@
+# Virtual environment
+venv/
+.env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Datasets / checkpoints
+data/
+experiments/runs/
+experiments/samples/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Streamlit / logs
+.streamlit/
+logs/
+
+# PDF and build artifacts
+*.aux
+*.log
+*.out
+*.pdf
